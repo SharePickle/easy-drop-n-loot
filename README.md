@@ -1,6 +1,6 @@
 # Easy Drop'n'Loot
 
-> Version 06.04.2026
+> Version 23.12.2026
 
 ## Description
 

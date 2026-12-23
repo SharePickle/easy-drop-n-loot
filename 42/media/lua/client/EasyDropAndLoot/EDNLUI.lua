@@ -1,7 +1,7 @@
---- Easy Drop'n'Loot User Interface ---
+--- Easy Drop'n'Loot ---
 
 require "ISUI/ISButton"
-require "EDNLMain"
+require "EDNLInit"
 require "EDNLOptions"
 
 local string_UI_drop_items_button = getText("UI_drop_items_button")
@@ -79,8 +79,10 @@ end
 
 -- Call "ISInventoryPageCreateChildren" in case it was not called (other mods conflict)
 local function createInventoryButtons(self)    
-    createDropItemsButton(self)
-    createLootItemsButton(self)    
+    if (EDNL_isShowOldButtonsEnabled()) then -- legacy buttons switch
+        createDropItemsButton(self)
+        createLootItemsButton(self)    
+    end
 end
 
 -- reference to original function
@@ -89,7 +91,9 @@ local ISInventoryPageCreateChildren = ISInventoryPage.createChildren
 -- Override ISInventoryPage:createChildren to inject EDNL code
 function ISInventoryPage:createChildren()
     ISInventoryPageCreateChildren(self) -- call original function
-    pcall(createInventoryButtons, self) -- pcall to prevent UI from crashing if this mod causes problems
+    if (EDNL_isShowOldButtonsEnabled()) then -- legacy buttons switch
+        pcall(createInventoryButtons, self) -- pcall to prevent UI from crashing if this mod causes problems
+    end
 end
 
 -- "Drop Category" button click handler
@@ -214,9 +218,11 @@ local ISInventoryPagePrerender = ISInventoryPage.prerender
 -- Override ISInventoryPage:prerender to inject EDNL code to update buttons
 function ISInventoryPage:prerender()
     ISInventoryPagePrerender(self) -- call original function
-    pcall(updateDropItemsButton, self) -- pcall to prevent UI from crashing if this mod causes problems
-    pcall(updateLootItemsButton, self)
-    pcall(createInventoryButtons, self) -- in case other mods override ISInventoryPage.createChildren - lets try to create buttons
+    if (EDNL_isShowOldButtonsEnabled()) then -- legacy buttons switch
+        pcall(updateDropItemsButton, self) -- pcall to prevent UI from crashing if this mod causes problems
+        pcall(updateLootItemsButton, self)
+        pcall(createInventoryButtons, self) -- in case other mods override ISInventoryPage.createChildren - lets try to create buttons
+    end
 end
 
 --- CONTEXT MENU OPTIONS ---

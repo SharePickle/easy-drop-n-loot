@@ -1,6 +1,6 @@
--- --- Easy Drop'n'Loot Options ---
+-- --- Easy Drop'n'Loot ---
 
-require "EDNLMain"
+require "EDNLInit"
 
 local config = {
     lootKey = nil,
@@ -9,7 +9,9 @@ local config = {
     hideDropKey = nil,
     modKey = nil,
     dropOffset = nil,
-    lootOffset = nil
+    lootOffset = nil,
+    showOldButtons = nil,
+    hideTooltips = nil
 }
 
 local function createEDNLConfigOptions()
@@ -22,6 +24,8 @@ local function createEDNLConfigOptions()
     config.hideLootKey = options:addTickBox("EDNLOptionsHideLootKey", getText("UI_hide_loot_key"), false, getText("UI_hide_loot_key_tooltip"))
     config.dropOffset = options:addSlider("EDNLOptionsDropOffset", getText("UI_drop_offset"), -1000, 1000, 1, 0, getText("UI_drop_offset_tooltip"))
     config.lootOffset = options:addSlider("EDNLOptionsLootOffset", getText("UI_loot_offset"), -1000, 1000, 1, 0, getText("UI_loot_offset_tooltip"))
+    config.showOldButtons = options:addTickBox("EDNLOptionsShowOldButtons", getText("UI_show_old_buttons"), false, getText("UI_show_old_buttons_tooltip"))
+    config.hideTooltips = options:addTickBox("EDNLOptionsHideTooltips", getText("UI_hide_tooltips"), false, getText("UI_hide_tooltips_tooltip"))
 end
 
 createEDNLConfigOptions()
@@ -89,4 +93,20 @@ function EDNL_isDropKeyHidden()
         return config.hideDropKey:getValue()
     end
     return false
+end
+
+-- check if showing old buttons is enabled
+function EDNL_isShowOldButtonsEnabled()
+    if config.showOldButtons then
+        return config.showOldButtons:getValue()
+    end
+    return false
+end
+
+-- check if showing tooltips is enabled
+function EDNL_isShowTooltipsEnabled()
+    if config.hideTooltips then
+        return not config.hideTooltips:getValue()
+    end
+    return true
 end

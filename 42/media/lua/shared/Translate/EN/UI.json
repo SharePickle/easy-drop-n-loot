@@ -18,5 +18,9 @@
     "UI_drop_offset_tooltip": "Transfer Category button offset relative to the Transfer All button.",
     "UI_loot_offset": "Loot Category offset",
     "UI_loot_offset_tooltip": "Loot Category button offset relative to the Take All button.",
-    "UI_mod_integrity_check_failed": "Mod integrity check failed. Some features may not work correctly. Check installed mods."
+    "UI_mod_integrity_check_failed": "Mod integrity check failed. Some features may not work correctly. Check installed mods.",
+    "UI_show_old_buttons": "Show old UI buttons",
+    "UI_show_old_buttons_tooltip": "Show buttons at the top of the Inventory and Loot windows (not recommended).",
+    "UI_hide_tooltips": "Hide tooltips",
+    "UI_hide_tooltips_tooltip": "Enable or disable tooltips for the Easy Drop'n'Loot buttons."
 }

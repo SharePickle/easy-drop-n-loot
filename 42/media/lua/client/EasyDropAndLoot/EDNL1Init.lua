@@ -1,4 +1,5 @@
---- Easy Drop'n'Loot Main ---
+--- Easy Drop'n'Loot ---
+--- 23-12-2026 ---
 
 require "TimedActions/ISTimedActionQueue"
 require "TimedActions/ISInventoryTransferAction"
@@ -77,20 +78,33 @@ local function getItemsByCategory(inventory, category)
     return result
 end
 
--- Drop items of selected categories form selected player inventory
-function EDNL_moveItemsByCategories(items, playerIndex, source, destination)
+-- Get items of selected categories from selected player inventory
+function EDNL_getItemsByCategories(items, playerIndex, source, destination)
     local player = getSpecificPlayer(playerIndex)
     local categories = EDNL_getItemsCategories(items) -- get same category items from player's inventory
+    local itemsByCategoryList = {}
+    local itemsByCategoryMap = {}
     for _, category in ipairs(categories) do
         local targetItems = getItemsByCategory(source, category) -- get same category items from player's inventory
         for _, inventoryItem in pairs(targetItems) do
             local item = getSingleItem(inventoryItem)
             -- ignore favorite and equipped items
-            if (not item:isFavorite() and not player:isEquipped(item)) then
-                -- create "timed action" to transfer items (game api)
-                ISTimedActionQueue.add(ISInventoryTransferAction:new(player, item, item:getContainer(), destination))
+            if (not item:isFavorite() and not player:isEquipped(item)) then                
+                table.insert(itemsByCategoryList, item)
+                itemsByCategoryMap[item] = true
             end
         end
+    end
+    return itemsByCategoryList, itemsByCategoryMap, player
+end
+
+-- Drop items of selected categories form selected player inventory
+function EDNL_moveItemsByCategories(items, playerIndex, source, destination)
+    local _, itemsByCategoryMap, player = EDNL_getItemsByCategories(items, playerIndex, source, destination)
+    for inventoryItem, _ in pairs(itemsByCategoryMap) do
+        local item = getSingleItem(inventoryItem)
+        -- create "timed action" to transfer items (game api)
+        ISTimedActionQueue.add(ISInventoryTransferAction:new(player, item, item:getContainer(), destination))
     end
 end
 

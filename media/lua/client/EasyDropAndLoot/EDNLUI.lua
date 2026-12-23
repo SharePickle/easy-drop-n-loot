@@ -1,7 +1,7 @@
 --- Easy Drop'n'Loot User Interface ---
 
 require "ISUI/ISButton"
-require "EDNLMain"
+require "EDNLInit"
 
 local string_UI_drop_items_button = getText("UI_drop_items_button")
 local string_UI_drop_items_button_tooltip = getText("UI_drop_items_button_tooltip")
